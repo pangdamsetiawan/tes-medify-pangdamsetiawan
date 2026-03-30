@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\KategoriController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -31,3 +32,7 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+Route::resource('kategori', KategoriController::class);
+
+Route::get('/master-items-export/excel', [App\Http\Controllers\MasterItemsController::class, 'exportExcel'])->name('master.excel');
+Route::get('/kategori/{id}/export-pdf', [App\Http\Controllers\KategoriController::class, 'exportPdf'])->name('katagori.pdf');

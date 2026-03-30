@@ -21,7 +21,7 @@
     })
 
     function getData(){
-        
+
         $('#loading-filter').show();
         var dataTableObj = $('#table').DataTable();
         var filter_kode = $('#filter-kode').val()
@@ -37,27 +37,30 @@
             retryLimit: 3,
             data: 'kode=' + filter_kode + '&nama=' + filter_nama + '&hargamin=' + filter_harga_min + '&hargamax=' + filter_harga_max,
             success: function(results) {
-                var data = results.data
+                var data = results.data;
+                var rowsData = [];
 
                 $.each(data, function(index, item) {
-                    array_temp = [];
-                    var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
-                    harga_jual = Math.round(harga_jual)
+                    var harga_jual = item.harga_beli + (item.harga_beli * item.laba / 100);
+                    harga_jual = Math.round(harga_jual);
                     var kode = item.kode;
 
-                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
+                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`;
 
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
-                    })
-                    array_temp.push(harga_jual)
-                    array_temp.push(item.supplier)
-                    array_temp.push(html)
+                    var array_temp = [
+                        item.kode,
+                        item.nama,
+                        item.jenis,
+                        item.harga_beli,
+                        harga_jual,
+                        item.supplier,
+                        html
+                    ];
 
-
-                    dataTableObj.row.add(array_temp).draw(true);
+                    rowsData.push(array_temp);
                 });
+
+                dataTableObj.rows.add(rowsData).draw(false);
                 $('#loading-filter').hide();
             },
             error: function(xhr, textStatus, errorThrown) {
